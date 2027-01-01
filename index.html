@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极影 AI 导演工坊｜游戏买量前贴片 & AI 漫剧极速承制</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --panel: #111520;
+      --panel-2: #171c2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --cyan: #38bdf8;
+      --text: #f3f5f9;
+      --muted: #94a3b8;
+      --danger: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #151c2e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 10, 15, 0.82);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.08rem; letter-spacing: 0.5px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .nav-cta {
+      background: var(--gold); color: #090b10; font-weight: 700;
+      padding: 8px 16px; border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; transition: transform 0.15s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 3rem);
+      line-height: 1.22; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted); max-width: 680px; margin: 0 auto 28px;
+      font-size: 1.02rem;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; max-width: 720px; margin: 0 auto;
+    }
+    .stat-box {
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 14px 10px; border-radius: 12px;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--cyan); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 42px 0; }
+    .sec-title {
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 24px; }
+
+    /* Dual 9:16 Video Showcase */
+    .reels-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .reel-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .video-wrap {
+      position: relative; width: 100%; aspect-ratio: 9 / 16;
+      max-height: 540px; background: #000; display: flex; justify-content: center;
+    }
+    .video-wrap video {
+      width: 100%; height: 100%; object-fit: contain; background: #040609;
+    }
+    .reel-meta { padding: 18px; }
+    .reel-tag {
+      font-size: 0.76rem; font-weight: 700; color: var(--cyan);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
+    }
+    .reel-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .reel-desc { font-size: 0.88rem; color: var(--muted); }
+
+    /* Consistency Proof */
+    .proof-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: center;
+    }
+    @media (max-width: 768px) {
+      .proof-card { grid-template-columns: 1fr; }
+    }
+    .proof-imgs { display: grid; gap: 12px; }
+    .proof-imgs img {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border);
+      display: block;
+    }
+    .proof-list { list-style: none; display: grid; gap: 14px; }
+    .proof-list li {
+      background: var(--panel-2); border: 1px solid var(--border);
+      padding: 14px 16px; border-radius: 10px; font-size: 0.92rem;
+    }
+    .proof-list strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    /* Pricing */
+    .price-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 22px; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 36px rgba(234, 179, 8, 0.12);
+    }
+    .pop-badge {
+      position: absolute; top: -12px; right: 20px;
+      background: var(--gold); color: #090b10; font-size: 0.76rem;
+      font-weight: 800; padding: 3px 12px; border-radius: 999px;
+    }
+    .tier-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .tier-price { font-size: 2.2rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .tier-price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .tier-features { list-style: none; margin: 16px 0 22px; display: grid; gap: 9px; font-size: 0.9rem; color: #cbd5e1; }
+    .tier-features li::before { content: "✓ "; color: var(--cyan); font-weight: 800; }
+    .btn-pick {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--gold);
+      background: transparent; color: var(--gold); font-weight: 700; cursor: pointer;
+      font-size: 0.95rem; transition: all 0.15s;
+    }
+    .price-card.featured .btn-pick, .btn-pick:hover {
+      background: var(--gold); color: #090b10;
+    }
+
+    /* Order Brief Generator */
+    .order-box {
+      background: linear-gradient(145deg, #131826, #0d111b);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px; padding: 28px 24px;
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    select, input, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      background: #090c13; border: 1px solid var(--border);
+      color: var(--text); font-size: 0.94rem; font-family: inherit;
+    }
+    textarea { min-height: 84px; resize: vertical; margin-bottom: 16px; }
+    .copy-btn {
+      width: 100%; padding: 14px; border-radius: 10px; border: none;
+      background: var(--gold); color: #090b10; font-size: 1.02rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .contact-bar {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    .contact-bar code {
+      color: var(--cyan); background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px; border-radius: 6px; font-weight: 700;
+    }
+    .toast {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid #10b981;
+      color: #6ee7b7; font-size: 0.9rem; text-align: center;
+    }
+    footer {
+      text-align: center; padding: 32px 0 48px; color: #64748b;
+      font-size: 0.82rem; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span>极影 AI 导演工坊</div>
+      <a href="#order" class="nav-cta">免费领 5 秒试镜 →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">18 字段短剧导演分镜 × 跨镜角色 100% 锁脸管线</div>
+      <h1>拒绝木偶感与跨镜换脸<br/><span>电影级 AI 漫剧 & 游戏买量贴片</span>极速承制</h1>
+      <p>自带工业级短剧导演分镜质检与多模态锁脸资产库，专接游戏买量前 5 秒高转化钩子贴片、男频/女频 AI 漫剧单集承制、小说推文爆款定制。支持剧本免费出 5 秒带水印动态小样，最快当天交片。</p>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">三视图锚点跨镜锁脸</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2 小时</div>
+          <div class="stat-label">急单最快出样交付</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">¥149 起</div>
+          <div class="stat-label">冲评破冰透明一口价</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <h2 class="sec-title">🎬 实拍有声样片（点击播放开启声音）</h2>
+      <p class="sec-sub">覆盖当前转化率最高的两大黄金赛道：搜打撤/末日系统买量风 & 深夜规则怪谈悬疑风</p>
+      <div class="reels-grid">
+        <div class="reel-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="./cover_epA_poster.jpg">
+              <source src="./EpA_demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-tag">游戏买量 / 男频爽剧样片 · 9:16 有声成片</div>
+            <div class="reel-title">《气运搜打撤：倒计时 10 秒双盲盒生死局》</div>
+            <div class="reel-desc">前 3 秒防爆门红光压迫留人 → 越肩双箱金光/黑雾信息差爽点 → 滑铲开箱拔枪卡点断章，适配射击搜打撤、SLG 末日买量前贴片。</div>
+          </div>
+        </div>
+
+        <div class="reel-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="./cover_epB_poster.jpg">
+              <source src="./EpB_demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-tag">高完播悬疑 / 漫剧推文样片 · 9:16 有声成片</div>
+            <div class="reel-title">《深夜末班地铁守则：千万别数车厢人数》</div>
+            <div class="reel-desc">冷荧光站台陌生短信开场 → 车厢红裙女人诡笑抬头 → 应急红光骤灭贴耳低语，利用“规则+违背”强互动拉满完播率与评论率。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <h2 class="sec-title">🔒 为什么我们的 AI 短片不崩脸？</h2>
+      <p class="sec-sub">先出工业级角色三视图定妆卡与 18 字段镜头骨架，再进视频渲染，彻底告别盲抽废片</p>
+      <div class="proof-card">
+        <div class="proof-imgs">
+          <img src="./char_anchor_linye.png" alt="角色三视图定妆锚点卡" />
+        </div>
+        <ul class="proof-list">
+          <li>
+            <strong>① 前置角色三视图锁死（Step 0 排雷）</strong>
+            左眉骨细疤、深灰机能防水冲锋衣、哑光战术胸挂、左腕青光战术表——正面、全身、侧身三角度统一建模，跨 20 个镜头依然是同一张演员脸。
+          </li>
+          <li>
+            <strong>② 18 字段短剧导演分镜脚本控节奏</strong>
+            严格控制单镜 ≤4 秒、主动情绪运镜占比 ≥55%，拒绝全篇呆板固定机位与背景“木偶人”。
+          </li>
+          <li>
+            <strong>③ 原生配音 + 电影级情绪音效混音</strong>
+            人声台词、加速心跳、电子倒计时与转场重低音自动侧链闪避混音，拿到成片即可直接投放。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="sec-title">⚡ 冲评破冰透明报价（先试镜 5 秒，满意再拍）</h2>
+      <p class="sec-sub">新店冲口碑限时特惠价，支持闲鱼担保交易，当天极速响应</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <div class="tier-name">破冰引流款 · 买量前贴片</div>
+            <div class="tier-price">¥149 <small>/ 15 秒成片</small></div>
+            <ul class="tier-features">
+              <li>15 秒 9:16 竖屏高转化前贴片</li>
+              <li>含 1 名核心主角定妆锁脸卡</li>
+              <li>前 3 秒强冲突视觉奇观抓停留</li>
+              <li>包配音、紧张音效与动态字幕</li>
+              <li>1080P 无水印交付（含 1 次微调）</li>
+            </ul>
+          </div>
+          <button class="btn-pick" onclick="pickTier('15秒买量高钩子贴片 (¥149)')">选此档位生成需求单</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="pop-badge">90% 甲方首选</div>
+          <div>
+            <div class="tier-name">主力爆单款 · 完整剧情短片</div>
+            <div class="tier-price">¥299 <small>/ 30-40 秒成片</small></div>
+            <ul class="tier-features">
+              <li>30–40 秒完整起承转合有声剧情片</li>
+              <li>交付高清角色三视图 + 18 字段导演分镜</li>
+              <li>跨镜头人物面部/服装/道具严格一致</li>
+              <li>电影级情绪配乐 + 台词音效 + 醒目字幕</li>
+              <li>1080P 无水印成片 + 高点击封面图（2 次微调）</li>
+            </ul>
+          </div>
+          <button class="btn-pick" onclick="pickTier('30-40秒完整有声剧情短片 (¥299)')">选此档位生成需求单</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="tier-name">整集承制款 · 精品 AI 漫剧</div>
+            <div class="tier-price">¥549 <small>/ 60-90 秒整集</small></div>
+            <ul class="tier-features">
+              <li>60–90 秒连载漫剧 / 品牌故事整集全包</li>
+              <li>多角色资产锁定单 + 场记轴线连续性校验</li>
+              <li>支持搜打撤/末日/古风/规则怪谈全画风</li>
+              <li>全套配音对白、环境拟音、卡点字幕与封面</li>
+              <li>支持长期连载系列圣经沉淀（多集更优）</li>
+            </ul>
+          </div>
+          <button class="btn-pick" onclick="pickTier('60-90秒精品漫剧整集全包 (¥549)')">选此档位生成需求单</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="order-box">
+        <h2 class="sec-title">📋 30 秒生成询单简报（免费领 5 秒带水印试镜）</h2>
+        <p class="sec-sub">填好下方三项点一键复制，直接发小红书 / 抖音私信或闲鱼即可安排免费角色定妆 + 5 秒试镜！</p>
+        <div class="form-grid">
+          <div>
+            <label>1. 选择合作档位</label>
+            <select id="tierSelect">
+              <option value="30-40秒完整有声剧情短片 (¥299)">30-40秒完整有声剧情短片 (¥299)</option>
+              <option value="15秒买量高钩子贴片 (¥149)">15秒买量高钩子贴片 (¥149)</option>
+              <option value="60-90秒精品漫剧整集全包 (¥549)">60-90秒精品漫剧整集全包 (¥549)</option>
+            </select>
+          </div>
+          <div>
+            <label>2. 题材与视觉画风</label>
+            <select id="styleSelect">
+              <option value="写实电影真人感（搜打撤/末日/悬疑）">写实电影真人感（搜打撤/末日/悬疑）</option>
+              <option value="精品3D国漫/韩漫风（男频系统/玄幻）">精品3D国漫/韩漫风（男频系统/玄幻）</option>
+              <option value="唯美2D动漫/古风（女频情感/重生）">唯美2D动漫/古风（女频情感/重生）</option>
+              <option value="休闲小游戏脑洞反差买量风">休闲小游戏脑洞反差买量风</option>
+            </select>
+          </div>
+          <div>
+            <label>3. 期望交付时间</label>
+            <select id="timeSelect">
+              <option value="今日急单（2-6小时内出片）">今日急单（2-6小时内出片）</option>
+              <option value="常规24小时内交付">常规24小时内交付</option>
+              <option value="多集长期连载合作">多集长期连载合作</option>
+            </select>
+          </div>
+        </div>
+        <label>4. 一句话核心剧情 / 角色设定（用于免费出 5 秒试镜小样）</label>
+        <textarea id="plotInput" placeholder="例如：末日冰封零下70度，男主在暖光安全屋涮火锅，监控屏里前任在暴雪中砸门求收留……"></textarea>
+        <button class="copy-btn" onclick="copyBrief()">一键复制询单需求单（发私信秒排期）</button>
+        <div id="copyToast" class="toast">✅ 需求单已复制到剪贴板！请直接打开小红书搜【18751809739】或抖音搜【29927440202】（昵称：栗子不加糖）私信粘贴发送！</div>
+
+        <div class="contact-bar">
+          <div>📕 小红书接单号：<code>栗子不加糖</code>（ID: <code>18751809739</code>）</div>
+          <div>🎵 抖音作品号：<code>栗子不加糖</code>（抖音号: <code>29927440202</code>）</div>
+          <div>🛡️ 交易保障：支持闲鱼担保拍付 · 先验 5s 带水印小样再锁款</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      极影 AI 导演工坊 · 基于 18 字段短剧导演分镜与多模态一致性产线构建 ｜ 所有展示样片均为 AI 生成原创演示
+    </div>
+  </footer>
+
+  <script>
+    function pickTier(val) {
+      document.getElementById('tierSelect').value = val;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+    function copyBrief() {
+      var tier = document.getElementById('tierSelect').value;
+      var style = document.getElementById('styleSelect').value;
+      var time = document.getElementById('timeSelect').value;
+      var plot = document.getElementById('plotInput').value.trim() || '（待发具体剧本，请先安排沟通试镜）';
+      var text = '【极影AI导演工坊 · 定制询单】\n'
+        + '• 档位：' + tier + '\n'
+        + '• 画风：' + style + '\n'
+        + '• 排期：' + time + '\n'
+        + '• 试镜梗概：' + plot + '\n'
+        + '请先按梗概安排1张角色定妆卡+5秒试镜小样确认质感！';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      var toast = document.getElementById('copyToast');
+      toast.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
